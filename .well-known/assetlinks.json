@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.openplayer",
+      "sha256_cert_fingerprints": [
+        "7E:77:5E:02:A6:E3:7C:9D:5B:66:BC:A1:74:8B:00:8D:DA:17:C2:2F:46:18:39:14:29:A8:BF:8C:AA:A9:9C:83",
+        "12:A7:46:C3:8B:86:B9:D5:37:C2:73:62:C1:62:49:86:8E:93:E8:DA:22:FF:01:94:82:DD:8B:E9:6A:BC:5B:86"
+      ]
+    }
+  }
+]
