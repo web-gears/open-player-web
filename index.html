@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://openplayer.org">
 
   <meta property="og:title" content="OpenPlayer — High-Fidelity Self-Hosted Music">
-  <meta property="og:description" content="Stream your personal music library on Android, iOS, CarPlay, Android Auto, and AAOS with bit-perfect audio, gapless playback, and Party Jam.">
+  <meta property="og:description" content="Stream your personal music library on Android, iOS, CarPlay, Android Auto, and AAOS with lossless playback, gapless DSP, and Party Jam.">
   <meta property="og:image" content="https://openplayer.org/og-image.png">
   <meta property="og:url" content="https://openplayer.org">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,12 +23,17 @@
 
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0a0b0e;
       --card-bg: #12141a;
       --card-hover: #1a1d26;
       --border: #262a36;
+      --border-strong: #3b4252;
+      --warm-border: #4a2812;
+      --warm-surface: #181310;
       --text: #f8fafc;
       --text-muted: #94a3b8;
+      --text-secondary: #cbd5e1;
       --accent: #f97316;
       --accent-deep: #ea580c;
     }
@@ -39,96 +44,168 @@
       padding: 0;
     }
 
+    ::selection {
+      background: rgba(249, 115, 22, 0.28);
+      color: var(--text);
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 0;
       -webkit-font-smoothing: antialiased;
+      scrollbar-color: var(--border-strong) var(--bg);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 100;
+      background: var(--accent);
+      color: #0a0b0e;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 16px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 40px 20px;
+      padding: 24px 20px 32px;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 24px;
+      gap: 16px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 12px;
+      min-height: 44px;
+      padding: 4px 4px 4px 0;
       text-decoration: none;
       color: var(--text);
       font-weight: 800;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
     }
 
     .brand img {
       width: 36px;
       height: 36px;
       border-radius: 8px;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: -10px;
     }
 
     nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 8px;
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.95rem;
-      margin-left: 20px;
-      transition: color 0.15s ease;
+      font-weight: 500;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
 
     nav a:hover {
-      color: var(--accent);
+      color: var(--text);
+      background-color: var(--card-bg);
     }
 
+    .ext-arrow {
+      font-size: 0.85em;
+      opacity: 0.75;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    /* Hero */
     .hero {
-      text-align: center;
-      padding: 40px 0 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 36px;
+      align-items: center;
+      padding: 8px 0 60px;
     }
 
-    .badge {
-      display: inline-block;
-      background: #24140b;
-      color: var(--accent);
-      border: 1px solid #7c2d12;
-      border-radius: 9999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 4px 14px;
-      margin-bottom: 20px;
+    .hero-copy {
+      text-align: left;
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-size: clamp(2.05rem, 3.8vw, 3rem);
       font-weight: 900;
       letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 20px;
+      line-height: 1.12;
+      margin-bottom: 16px;
     }
 
-    .hero p {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      max-width: 680px;
-      margin: 0 auto 32px;
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 54ch;
+      margin-bottom: 18px;
+    }
+
+    .hero-prereq {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      max-width: 54ch;
     }
 
     .cta-group {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -136,39 +213,44 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      min-width: 210px;
-      padding: 11px 20px;
+      min-width: 212px;
+      min-height: 58px;
+      padding: 11px 18px;
       border-radius: 12px;
       text-decoration: none;
       text-align: left;
       background: var(--card-bg);
       color: var(--text);
       border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-store:hover {
       transform: translateY(-1px);
-      background: var(--card-hover);
+    }
+
+    .btn-store:active {
+      transform: translateY(0);
     }
 
     .btn-store-play {
-      border-color: rgba(249, 115, 22, 0.4);
+      background: #1b1410;
+      border-color: rgba(249, 115, 22, 0.65);
     }
 
     .btn-store-play:hover {
+      background: #241912;
       border-color: var(--accent);
-      box-shadow: 0 6px 22px rgba(249, 115, 22, 0.18);
     }
 
     .btn-store-apple {
-      border-color: rgba(148, 163, 184, 0.32);
+      background: #151922;
+      border-color: rgba(148, 163, 184, 0.48);
     }
 
     .btn-store-apple:hover {
-      border-color: rgba(248, 250, 252, 0.65);
-      box-shadow: 0 6px 22px rgba(248, 250, 252, 0.10);
+      background: #1c222e;
+      border-color: rgba(248, 250, 252, 0.75);
     }
 
     .btn-store-icon {
@@ -181,15 +263,15 @@
     .btn-store-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     .btn-store-kicker {
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     .btn-store-name {
@@ -200,101 +282,620 @@
     }
 
     .cta-meta {
-      margin-top: 18px;
+      margin-top: 14px;
       font-size: 0.9rem;
       color: var(--text-muted);
     }
 
-    .cta-meta a {
-      color: var(--text-muted);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
-      padding-bottom: 1px;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .cta-meta a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .grid {
+    /* Hero Device Showcase */
+    .hero-showcase {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-      margin-top: 40px;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
     }
 
-    .card {
+    .device-frame {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+    }
+
+    .device-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    .device-caption {
+      margin-top: 8px;
+      padding: 0 4px 2px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    .section-block {
+      border-top: 1px solid var(--border);
+      padding: 56px 0;
+    }
+
+    .section-heading {
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 64ch;
+      margin-bottom: 36px;
+    }
+
+    /* Featured Capability Bands */
+    .band {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .band:last-child {
+      margin-bottom: 0;
+    }
+
+    .band-reverse {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+
+    .band-reverse .band-media {
+      order: -1;
+    }
+
+    .band-copy h3 {
+      font-size: clamp(1.3rem, 2.1vw, 1.6rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .band-copy p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 54ch;
+      margin-bottom: 14px;
+    }
+
+    .band-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    .spec-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .spec-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .band-media {
+      display: flex;
+      justify-content: center;
+    }
+
+    .band-media .device-frame-wide {
+      width: 100%;
+    }
+
+    .band-media .device-frame-phone {
+      width: 100%;
+      max-width: 280px;
+    }
+
+    /* Commercial Plans Section */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .tier-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
-      transition: border-color 0.15s ease;
     }
 
-    .card:hover {
-      border-color: #3b4252;
+    .tier-card-pro {
+      background: var(--warm-surface);
+      border-color: var(--warm-border);
     }
 
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: var(--text);
+    .tier-header {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
-    .card p {
+    .tier-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tier-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .tier-summary {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .tier-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .tier-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .tier-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .tier-card-pro .tier-list li::before {
+      background: var(--accent);
+    }
+
+    .tier-note {
+      margin-top: 20px;
+      font-size: 0.925rem;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+
+    .tier-note a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(148, 163, 184, 0.45);
+    }
+
+    .tier-note a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    /* Technical Guarantees Editorial Grid */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 36px;
+    }
+
+    .spec-item {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .spec-item h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .spec-item p {
       color: var(--text-muted);
       font-size: 0.95rem;
-      line-height: 1.55;
+      max-width: 52ch;
+      line-height: 1.6;
+    }
+
+    /* Closing CTA */
+    .closing-cta {
+      border-top: 1px solid var(--border);
+      padding: 52px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .closing-cta h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .closing-cta p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 0;
-      margin-top: 60px;
+      padding: 24px 0 12px;
+      margin-top: 48px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       color: var(--text-muted);
       font-size: 0.9rem;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
     }
 
     footer a {
-      color: var(--text-muted);
-      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 8px 10px;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(148, 163, 184, 0.45);
+      border-radius: 8px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
     }
 
     footer a:hover {
       color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 4px 0 48px;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .hero-lead,
+      .hero-prereq {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-group {
+        justify-content: center;
+      }
+
+      .band,
+      .band-reverse {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-bottom: 44px;
+      }
+
+      .band-reverse .band-media {
+        order: 0;
+      }
+
+      .specs-grid,
+      .tier-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-jump {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        margin-bottom: 32px;
+      }
+
+      .hero-showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-showcase .device-frame-phone-hero {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+
+      .btn-store {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .closing-cta .cta-group {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <div class="container">
     <header>
       <a href="/" class="brand">
-        <img src="/android-chrome-192x192.png" alt="OpenPlayer logo">
+        <img src="/android-chrome-192x192.png" alt="OpenPlayer logo" width="36" height="36">
         <span>OpenPlayer</span>
       </a>
-      <nav>
-        <a href="https://github.com/web-gears/openplayer-support" target="_blank" rel="noopener noreferrer">Support</a>
+      <nav aria-label="Primary navigation">
+        <a class="nav-jump" href="#capabilities-heading">Features</a>
+        <a class="nav-jump" href="#plans-heading">Free vs. Pro</a>
+        <a href="https://github.com/web-gears/openplayer-support" target="_blank" rel="noopener noreferrer">Support <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
         <a href="/privacy">Privacy</a>
       </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="badge">Android &amp; iOS &bull; CarPlay &amp; AAOS &bull; Self-Hosted</div>
-        <h1>Your personal music library,<br>in your pocket and on the road.</h1>
-        <p>
-          OpenPlayer streams bit-perfect audio from your personal Jellyfin and Navidrome servers to Android, iOS, Apple CarPlay, Android Auto, and Android Automotive OS (AAOS) — with Google Cast, Smart Queue, and offline caching.
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Your personal music library, in your pocket and on the road.</h1>
+          <p class="hero-lead">
+            Stream lossless music across Android, iOS, Apple CarPlay, Android Auto, and Android Automotive OS (AAOS)—with Google Cast, AirPlay 2, offline caching, and QR Party Jam.
+          </p>
+          <p class="hero-prereq">
+            Requires your own Jellyfin or Navidrome / OpenSubsonic server (no built-in catalog).
+          </p>
+          <div class="cta-group">
+            <a href="https://play.google.com/store/apps/details?id=org.openplayer" class="btn-store btn-store-play" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-store-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#34A853" d="M3.6 2.3c-.4.3-.6.8-.6 1.5v16.4c0 .7.2 1.2.6 1.5l.1.1 9.2-9.2v-.2L3.7 2.2l-.1.1z"/>
+                <path fill="#FBBC05" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.2l-3.6 2-.1 0z"/>
+                <path fill="#EA4335" d="M16.1 15.6L12.9 12.4 3.6 21.7c.3.4.9.4 1.6 0l10.9-6.1z"/>
+                <path fill="#4285F4" d="M16.1 9.2L5.2 3.1c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              <span class="btn-store-text">
+                <span class="btn-store-kicker">Get it on</span>
+                <span class="btn-store-name">Google Play</span>
+              </span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href="https://apps.apple.com/us/app/openplayer-self-hosted-music/id6847341268" class="btn-store btn-store-apple" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-store-icon" viewBox="0 0 24 24" fill="#F8FAFC" aria-hidden="true">
+                <path d="M16.365 12.82c-.022-2.29 1.872-3.393 1.958-3.446-1.069-1.563-2.728-1.777-3.314-1.801-1.396-.142-2.748.836-3.46.836-.726 0-1.82-.82-3-.797-1.519.023-2.941.9-3.72 2.26-1.608 2.785-.41 6.878 1.137 9.13.773 1.104 1.676 2.337 2.86 2.293 1.158-.047 1.59-.737 2.987-.737 1.384 0 1.787.737 2.994.71 1.242-.02 2.023-1.107 2.77-2.219.894-1.287 1.253-2.553 1.269-2.618-.028-.012-2.456-.937-2.481-3.611zM14.11 6.086c.624-.779 1.05-1.838.932-2.914-.903.038-2.026.612-2.671 1.374-.572.668-1.084 1.766-.95 2.816 1.012.078 2.049-.513 2.689-1.276z"/>
+              </svg>
+              <span class="btn-store-text">
+                <span class="btn-store-kicker">Download on the</span>
+                <span class="btn-store-name">App Store</span>
+              </span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+          <p class="cta-meta">
+            Core playback free &bull; 14-day Pro trial or Lifetime unlock &bull; Zero tracking
+          </p>
+        </div>
+
+        <div class="hero-showcase">
+          <figure class="device-frame">
+            <img
+              src="/assets/cockpit-now-playing.webp"
+              alt="OpenPlayer Now Playing screen on Android Automotive OS showing FLAC 920kbps bitrate and ReplayGain -3.5dB with oversized driving controls"
+              width="1024"
+              height="768"
+              fetchpriority="high"
+            >
+            <figcaption class="device-caption">AAOS cockpit: FLAC &amp; ReplayGain</figcaption>
+          </figure>
+          <figure class="device-frame device-frame-phone-hero">
+            <img
+              src="/assets/phone-now-playing.webp"
+              alt="OpenPlayer Now Playing screen on mobile with ReplayGain Album mode, queue drawer, and orange playback controls"
+              width="720"
+              height="1616"
+              fetchpriority="high"
+            >
+            <figcaption class="device-caption">Mobile Now Playing</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="capabilities-heading">
+        <h2 id="capabilities-heading" class="section-heading">Built for dashboards, passengers, and offline listening</h2>
+        <p class="section-intro">
+          Every interface—from your phone lock screen to a standalone car cockpit—connects directly to your personal server with no relay cloud in between.
         </p>
+
+        <div class="band">
+          <div class="band-copy">
+            <h3>Native driving UI with QR Party Jam</h3>
+            <p>
+              Built for Apple CarPlay, Android Auto, and standalone Android Automotive OS (AAOS) adhering to Design for Driving legibility guidelines.
+            </p>
+            <p>
+              For Jellyfin hosts (OpenPlayer Pro), start a Party Jam from your phone or car display: passengers scan the on-screen QR code to control the live queue using temporary session tokens that never expose your server password.
+            </p>
+            <ul class="spec-list">
+              <li>Play Next and Auto-Add to Queue keep road playback moving</li>
+              <li>Isolated session links let guests queue tracks without account credentials</li>
+            </ul>
+          </div>
+          <div class="band-media">
+            <figure class="device-frame device-frame-wide">
+              <img
+                src="/assets/cockpit-party-jam.webp"
+                alt="OpenPlayer Android Automotive OS Car Jam QR screen allowing passengers to scan and join the active car queue"
+                width="1280"
+                height="720"
+                loading="lazy"
+              >
+              <figcaption class="device-caption">Host a live Party Jam QR session straight from an AAOS head unit</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="band band-reverse">
+          <div class="band-copy">
+            <h3>Dual-tier caching and non-destructive DSP</h3>
+            <p>
+              Keep music uninterrupted across tunnels and rural highways. A rolling least-recently-used (LRU) cache automatically rotates recent plays up to your cap, while pinned offline storage protects favorite albums and playlists from eviction.
+            </p>
+            <p>
+              Stream bit-perfect audio unmodified, or opt into non-destructive audio processing (OpenPlayer Pro): ReplayGain volume leveling (Track &amp; Album modes with peak limiter) and smart album-aware crossfading alongside true gapless playback.
+            </p>
+            <ul class="spec-list">
+              <li>Independent caps for pinned permanent storage and rolling LRU history</li>
+              <li>Album-aware crossfading bypasses transitions on consecutive album tracks</li>
+            </ul>
+          </div>
+          <div class="band-media">
+            <figure class="device-frame device-frame-phone">
+              <img
+                src="/assets/phone-offline-cache.webp"
+                alt="OpenPlayer Offline Mode and Cache Limits screen showing pinned offline storage, rolling LRU cache, and storage cap controls"
+                width="720"
+                height="1616"
+                loading="lazy"
+              >
+              <figcaption class="device-caption">Pin albums permanently while capping your rolling LRU buffer</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="plans-heading">
+        <h2 id="plans-heading" class="section-heading">Core Playback vs. OpenPlayer Pro</h2>
+        <p class="section-intro">
+          Core streaming and offline caching are free forever. Upgrade in-app with a 14-day free trial or one-time Lifetime unlock (local pricing shown in your store)—if you cancel before the trial ends, playback reverts automatically to Core Free.
+        </p>
+
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div class="tier-header">
+              <h3>Core Playback — Free</h3>
+            </div>
+            <p class="tier-summary">Full daily self-hosted listening across phone and car displays.</p>
+            <ul class="tier-list">
+              <li>Direct Jellyfin &amp; Navidrome / OpenSubsonic streaming (plus QuickConnect PIN code sign-in on Jellyfin)</li>
+              <li>Native Android, iOS, Apple CarPlay, Android Auto, and standalone AAOS apps</li>
+              <li>Google Cast, AirPlay 2, true gapless playback, and dual-tier offline caching</li>
+            </ul>
+          </div>
+          <div class="tier-card tier-card-pro">
+            <div class="tier-header">
+              <h3>OpenPlayer Pro</h3>
+              <span class="tier-pill">14-Day Trial or Lifetime</span>
+            </div>
+            <p class="tier-summary">Optional in-app upgrade for audiophile DSP and shared driving queues.</p>
+            <ul class="tier-list">
+              <li>Party Jam QR guest queue control (Jellyfin servers)</li>
+              <li>Auto-Add to Queue for uninterrupted continuous mixes</li>
+              <li>ReplayGain volume leveling (Track &amp; Album with peak limiter) &amp; Smart Crossfade</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="tier-note">
+          Because OpenPlayer operates zero user accounts, Pro unlocks sync automatically within each store ecosystem—your Google Play account covers Android, Android Auto, and AAOS, while your Apple account covers iPhone, iPad, and CarPlay. Already own Pro and switching ecosystems? <a href="https://github.com/web-gears/openplayer-support" target="_blank" rel="noopener noreferrer">Contact Support<span class="sr-only"> (opens in a new tab)</span></a> for manual transfer help.
+        </p>
+      </section>
+
+      <section class="section-block" aria-labelledby="architecture-heading">
+        <h2 id="architecture-heading" class="section-heading">Server compatibility and privacy architecture</h2>
+        <p class="section-intro">
+          Designed as a strict client-side player: no proxy servers, no accounts, and no telemetry.
+        </p>
+
+        <div class="specs-grid">
+          <div class="spec-item">
+            <h3>Jellyfin &amp; Navidrome</h3>
+            <p>Native direct streaming without vendor lock-in. Both servers support full library browsing, search, and offline caching; QuickConnect PIN sign-in and Party Jam are Jellyfin-specific.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Phone, Cast &amp; Car</h3>
+            <p>Native apps for Android (Google Cast) and iOS (AirPlay 2), plus Apple CarPlay, Android Auto, and standalone Android Automotive OS.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Hardware-Backed Keys</h3>
+            <p>Server URLs and tokens stay encrypted at rest in hardware-backed storage (Android Keystore AES-GCM or Apple Keychain) and are excluded from automatic cloud backups.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Zero Telemetry</h3>
+            <p>No analytics SDKs, crash trackers, or ad beacons. Every request goes directly from your device to the personal server address you configure.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-cta" aria-labelledby="closing-heading">
+        <div>
+          <h2 id="closing-heading">Ready to stream your own library?</h2>
+          <p>Android &bull; iOS &bull; Apple CarPlay &bull; Android Auto &bull; Android Automotive OS</p>
+        </div>
         <div class="cta-group">
           <a href="https://play.google.com/store/apps/details?id=org.openplayer" class="btn-store btn-store-play" target="_blank" rel="noopener noreferrer">
             <svg class="btn-store-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -307,60 +908,27 @@
               <span class="btn-store-kicker">Get it on</span>
               <span class="btn-store-name">Google Play</span>
             </span>
+            <span class="sr-only"> (opens in a new tab)</span>
           </a>
           <a href="https://apps.apple.com/us/app/openplayer-self-hosted-music/id6847341268" class="btn-store btn-store-apple" target="_blank" rel="noopener noreferrer">
             <svg class="btn-store-icon" viewBox="0 0 24 24" fill="#F8FAFC" aria-hidden="true">
               <path d="M16.365 12.82c-.022-2.29 1.872-3.393 1.958-3.446-1.069-1.563-2.728-1.777-3.314-1.801-1.396-.142-2.748.836-3.46.836-.726 0-1.82-.82-3-.797-1.519.023-2.941.9-3.72 2.26-1.608 2.785-.41 6.878 1.137 9.13.773 1.104 1.676 2.337 2.86 2.293 1.158-.047 1.59-.737 2.987-.737 1.384 0 1.787.737 2.994.71 1.242-.02 2.023-1.107 2.77-2.219.894-1.287 1.253-2.553 1.269-2.618-.028-.012-2.456-.937-2.481-3.611zM14.11 6.086c.624-.779 1.05-1.838.932-2.914-.903.038-2.026.612-2.671 1.374-.572.668-1.084 1.766-.95 2.816 1.012.078 2.049-.513 2.689-1.276z"/>
             </svg>
             <span class="btn-store-text">
-              <span class="btn-store-kicker">Get it on</span>
+              <span class="btn-store-kicker">Download on the</span>
               <span class="btn-store-name">App Store</span>
             </span>
+            <span class="sr-only"> (opens in a new tab)</span>
           </a>
-        </div>
-        <div class="cta-meta">
-          <a href="/privacy">Privacy Policy</a> &bull; Zero tracking &amp; zero telemetry
-        </div>
-      </section>
-
-      <section class="grid">
-        <div class="card">
-          <h3>Self-Hosted Backends</h3>
-          <p>Native integration for Jellyfin and Navidrome / OpenSubsonic instances. Supports QuickConnect PIN pairing and direct streaming without vendor lock-in.</p>
-        </div>
-
-        <div class="card">
-          <h3>Mobile &amp; In-Car Native</h3>
-          <p>Native apps for Android (with Google Cast) and iOS, plus Apple CarPlay, Android Auto, and standalone Android Automotive OS (AAOS) adhering to Design for Driving guidelines.</p>
-        </div>
-
-        <div class="card">
-          <h3>Party Jam &amp; Smart Queue</h3>
-          <p>Host collaborative sessions from your phone or car display—guests scan a QR code to control the queue in real time, alongside Play Next and Auto-Add to Queue.</p>
-        </div>
-
-        <div class="card">
-          <h3>Audiophile DSP Pipeline</h3>
-          <p>True gapless playback, ReplayGain normalization (Track & Album modes with peak limiter), and smart album-aware crossfading.</p>
-        </div>
-
-        <div class="card">
-          <h3>Dual-Tier Offline Caching</h3>
-          <p>Rolling LRU cache buffers recently played music, while permanent pinned storage protects your favorite albums and playlists from eviction.</p>
-        </div>
-
-        <div class="card">
-          <h3>100% Private &amp; Zero Tracking</h3>
-          <p>Zero telemetry, zero advertising SDKs, and zero third-party tracking. All server credentials are encrypted with hardware keystores.</p>
         </div>
       </section>
     </main>
 
     <footer>
-      <div>&copy; 2026 WebGears. All rights reserved.</div>
-      <div>
-        <a href="/privacy">Privacy Policy</a> &bull; 
-        <a href="https://github.com/web-gears/openplayer-support" target="_blank" rel="noopener noreferrer">Support &amp; Issue Tracker</a>
+      <p>&copy; 2026 WebGears. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="https://github.com/web-gears/openplayer-support" target="_blank" rel="noopener noreferrer">Support &amp; Issue Tracker <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </footer>
   </div>

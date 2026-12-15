@@ -4,21 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenPlayer Pro — Upgrade on Phone</title>
-  <meta name="description" content="Unlock OpenPlayer Pro across your phone, Android Auto, and Android Automotive OS vehicle.">
+  <meta name="description" content="Unlock OpenPlayer Pro across Android, iOS, Apple CarPlay, Android Auto, and Android Automotive OS.">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <meta name="theme-color" content="#f97316">
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0a0b0e;
       --card-bg: #12141a;
+      --card-hover: #1a1d26;
       --border: #262a36;
-      --warm-border: #38261a;
+      --warm-border: #4a2812;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #f97316;
+      --accent-hover: #ea580c;
       --amber: #fbbf24;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    ::selection {
+      background: rgba(249, 115, 22, 0.28);
+      color: var(--text);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -28,7 +43,9 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
+      -webkit-font-smoothing: antialiased;
     }
+
     .card {
       background: var(--card-bg);
       border: 1px solid var(--warm-border);
@@ -38,51 +55,101 @@
       padding: 32px 24px;
       text-align: center;
     }
-    .badge {
-      display: inline-block;
-      background: #1a1d26;
-      border: 1px solid var(--amber);
-      color: var(--amber);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-wrap: balance;
     }
-    h1 { font-size: 24px; margin-bottom: 10px; }
-    p { color: var(--text-muted); font-size: 15px; line-height: 1.5; margin-bottom: 20px; }
+
+    p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
     .note {
       background: #1a1d26;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
+      padding: 12px 14px;
+      font-size: 0.875rem;
       color: var(--text-muted);
+      line-height: 1.5;
       margin-bottom: 22px;
       text-align: left;
     }
+
     .btn {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      padding: 15px 20px;
+      min-height: 48px;
+      padding: 13px 18px;
       border-radius: 12px;
-      font-size: 16px;
+      font-size: 1rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: none;
       margin-bottom: 12px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
+
     .btn-primary {
       background: var(--accent);
       color: #0a0b0e;
     }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .store-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     .btn-secondary {
       background: #1a1d26;
       color: var(--text);
       border: 1px solid var(--border);
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    .btn-secondary:hover {
+      background: #222633;
+      border-color: #3b4252;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(148, 163, 184, 0.45);
+    }
+
+    .home-link:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    @media (max-width: 420px) {
+      .store-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
   <script>
@@ -103,9 +170,12 @@
       window.__openPlayerProCustomUri = customSchemeUri;
       window.__openPlayerProIntentUri = androidIntentUri;
 
-      if (!isFallback) {
-        var ua = navigator.userAgent || "";
-        if (/Android/i.test(ua)) {
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isMobile = isAndroid || /iPhone|iPad|iPod/i.test(ua);
+
+      if (!isFallback && (cleanQuery || isMobile)) {
+        if (isAndroid) {
           window.location.replace(androidIntentUri);
         } else {
           window.location.replace(customSchemeUri);
@@ -115,16 +185,19 @@
   </script>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">OpenPlayer Pro</div>
-    <h1>Upgrade on Your Phone</h1>
-    <p id="pro-desc">Open OpenPlayer on your Android phone to start your 14-day free trial or unlock Lifetime Pro.</p>
+  <main class="card">
+    <h1>Upgrade to OpenPlayer Pro</h1>
+    <p id="pro-desc">Open OpenPlayer on your Android phone or iPhone to start your 14-day free trial or unlock Lifetime Pro.</p>
     <div class="note">
-      Subscribing in OpenPlayer with the same Google account automatically unlocks Party Jam (Jellyfin), Auto-Add to Queue, Smart Crossfade, and ReplayGain on your Android Automotive OS car display.
+      Subscribing in OpenPlayer with your store account automatically unlocks Party Jam (Jellyfin), Auto-Add to Queue, Smart Crossfade, and ReplayGain across your phone and in-car displays (CarPlay, Android Auto, and Android Automotive OS).
     </div>
     <a id="open-app-btn" class="btn btn-primary" href="openplayer://pro">Open in OpenPlayer App</a>
-    <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=org.openplayer">Get OpenPlayer on Google Play</a>
-  </div>
+    <div class="store-row">
+      <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=org.openplayer" target="_blank" rel="noopener noreferrer">Google Play</a>
+      <a class="btn btn-secondary" href="https://apps.apple.com/us/app/openplayer-self-hosted-music/id6847341268" target="_blank" rel="noopener noreferrer">App Store</a>
+    </div>
+    <a class="home-link" href="/">Back to openplayer.org</a>
+  </main>
   <script>
     (function() {
       var openBtn = document.getElementById("open-app-btn");
