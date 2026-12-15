@@ -1,7 +1,7 @@
 {
   "name": "OpenPlayer",
   "short_name": "OpenPlayer",
-  "description": "High-fidelity self-hosted music player and collaborative car party jam.",
+  "description": "High-fidelity self-hosted music player for Android, iOS, Apple CarPlay, Android Auto, and AAOS.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0b0e",
