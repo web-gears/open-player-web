@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenPlayer — High-Fidelity Self-Hosted Music for Phone & Car</title>
-  <meta name="description" content="Native, offline-first music player for Android, iOS, Apple CarPlay, Android Auto, and Android Automotive OS — built for Jellyfin and Navidrome / OpenSubsonic servers.">
+  <title>OpenPlayer | Self-Hosted Music Player for Phone & Car</title>
+  <meta name="description" content="Native, offline-first music player for Android, iOS, Apple CarPlay, Android Auto, and Android Automotive OS, built for Jellyfin and Navidrome / OpenSubsonic servers.">
   <link rel="canonical" href="https://openplayer.org">
 
-  <meta property="og:title" content="OpenPlayer — High-Fidelity Self-Hosted Music">
-  <meta property="og:description" content="Stream your personal music library on Android, iOS, CarPlay, Android Auto, and AAOS with lossless playback, gapless DSP, and Party Jam.">
+  <meta property="og:title" content="OpenPlayer | Self-Hosted Music Player">
+  <meta property="og:description" content="Stream your personal music library on Android, iOS, CarPlay, Android Auto, and AAOS with lossless gapless playback, a 10-band EQ, offline caching, and Party Jam.">
   <meta property="og:image" content="https://openplayer.org/og-image.png">
   <meta property="og:url" content="https://openplayer.org">
   <meta name="twitter:card" content="summary_large_image">
@@ -287,7 +287,7 @@
       color: var(--text-muted);
     }
 
-    /* Hero Device Showcase */
+    /* Hero showcase */
     .hero-showcase {
       display: grid;
       grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
@@ -339,7 +339,7 @@
       margin-bottom: 36px;
     }
 
-    /* Featured Capability Bands */
+    /* Feature bands */
     .band {
       display: grid;
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -418,7 +418,7 @@
       max-width: 280px;
     }
 
-    /* Commercial Plans Section */
+    /* Plans */
     .tier-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -506,19 +506,21 @@
       max-width: 72ch;
     }
 
-    .tier-note a {
+    .tier-note a,
+    .spec-item a {
       color: var(--text-secondary);
       text-decoration: underline;
       text-underline-offset: 3px;
       text-decoration-color: rgba(148, 163, 184, 0.45);
     }
 
-    .tier-note a:hover {
+    .tier-note a:hover,
+    .spec-item a:hover {
       color: var(--accent);
       text-decoration-color: var(--accent);
     }
 
-    /* Technical Guarantees Editorial Grid */
+    /* Technical specs */
     .specs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -706,7 +708,7 @@
         <div class="hero-copy">
           <h1 id="hero-title">Your personal music library, in your pocket and on the road.</h1>
           <p class="hero-lead">
-            Stream lossless music across Android, iOS, Apple CarPlay, Android Auto, and Android Automotive OS (AAOS)—with Google Cast, AirPlay 2, offline caching, and QR Party Jam.
+            Stream lossless music on Android, iOS, Apple CarPlay, Android Auto, and Android Automotive OS (AAOS), with Google Cast, AirPlay 2, offline caching, and QR Party Jam.
           </p>
           <p class="hero-prereq">
             Requires your own Jellyfin or Navidrome / OpenSubsonic server (no built-in catalog).
@@ -768,21 +770,21 @@
       <section class="section-block" aria-labelledby="capabilities-heading">
         <h2 id="capabilities-heading" class="section-heading">Built for dashboards, passengers, and offline listening</h2>
         <p class="section-intro">
-          Every interface—from your phone lock screen to a standalone car cockpit—connects directly to your personal server with no relay cloud in between.
+          From your phone lock screen to a standalone car head unit, OpenPlayer talks directly to your server with no relay cloud in between.
         </p>
 
         <div class="band">
           <div class="band-copy">
             <h3>Native driving UI with QR Party Jam</h3>
             <p>
-              Built for Apple CarPlay, Android Auto, and standalone Android Automotive OS (AAOS) adhering to Design for Driving legibility guidelines.
+              Built for Apple CarPlay, Android Auto, and standalone Android Automotive OS (AAOS), with large controls that follow Design for Driving legibility guidelines.
             </p>
             <p>
-              For Jellyfin hosts (OpenPlayer Pro), start a Party Jam from your phone or car display: passengers scan the on-screen QR code to control the live queue using temporary session tokens that never expose your server password.
+              On Jellyfin servers (OpenPlayer Pro), you can start a Party Jam from your phone or car display. Passengers scan the on-screen QR code to manage the live queue using a temporary session token, without ever seeing your server password.
             </p>
             <ul class="spec-list">
-              <li>Play Next and Auto-Add to Queue keep road playback moving</li>
-              <li>Isolated session links let guests queue tracks without account credentials</li>
+              <li>Play Next and Auto-Add to Queue keep music playing on long drives</li>
+              <li>Guest links let passengers queue tracks without sharing your login</li>
             </ul>
           </div>
           <div class="band-media">
@@ -794,7 +796,7 @@
                 height="720"
                 loading="lazy"
               >
-              <figcaption class="device-caption">Host a live Party Jam QR session straight from an AAOS head unit</figcaption>
+              <figcaption class="device-caption">Start a Party Jam QR session right from an AAOS head unit</figcaption>
             </figure>
           </div>
         </div>
@@ -803,15 +805,15 @@
           <div class="band-copy">
             <h3>Dual-tier caching and non-destructive DSP</h3>
             <p>
-              Keep music uninterrupted across tunnels and rural highways. A rolling least-recently-used (LRU) cache automatically rotates recent plays up to your cap, while pinned offline storage protects favorite albums and playlists from eviction.
+              Keep music playing through tunnels and dead zones. A rolling least-recently-used (LRU) cache keeps recent tracks up to your storage limit, while pinned downloads keep favorite albums and playlists saved permanently.
             </p>
             <p>
-              Stream bit-perfect audio unmodified, or opt into non-destructive audio processing (OpenPlayer Pro): a precision 10-band equalizer with per-output device profiles, ReplayGain volume leveling (Track &amp; Album modes with peak limiter), and smart album-aware crossfading alongside true gapless playback.
+              Stream bit-perfect audio as-is, or enable OpenPlayer Pro's non-destructive DSP: a 10-band equalizer with per-output device profiles, ReplayGain volume leveling (Track &amp; Album modes with a peak limiter), and album-aware crossfading alongside gapless playback.
             </p>
             <ul class="spec-list">
-              <li>10-band EQ (31 Hz–16 kHz) with preamp, auto-headroom, 10 built-in &amp; custom presets, and separate Phone / Wired, Bluetooth, and Car Audio profiles</li>
-              <li>Independent caps for pinned permanent storage and rolling LRU history</li>
-              <li>Album-aware crossfading bypasses transitions on consecutive album tracks</li>
+              <li>10-band EQ (31 Hz to 16 kHz) with preamp, auto-headroom, 10 built-in &amp; custom presets, and separate Phone / Wired, Bluetooth, and Car Audio profiles</li>
+              <li>Separate storage limits for pinned downloads and the rolling LRU cache</li>
+              <li>Album-aware crossfading skips fades between consecutive tracks on the same album</li>
             </ul>
           </div>
           <div class="band-media">
@@ -832,15 +834,15 @@
       <section class="section-block" aria-labelledby="plans-heading">
         <h2 id="plans-heading" class="section-heading">Core Playback vs. OpenPlayer Pro</h2>
         <p class="section-intro">
-          Core streaming and offline caching are free forever. Upgrade in-app with a 14-day free trial or one-time Lifetime unlock (local pricing shown in your store)—if you cancel before the trial ends, playback reverts automatically to Core Free.
+          Core streaming and offline caching are free forever. Upgrade in-app with a 14-day free trial or a one-time Lifetime purchase (local pricing is shown in your store). If you cancel before the trial ends, the app reverts automatically to Core Free.
         </p>
 
         <div class="tier-grid">
           <div class="tier-card">
             <div class="tier-header">
-              <h3>Core Playback — Free</h3>
+              <h3>Core Playback (Free)</h3>
             </div>
-            <p class="tier-summary">Full daily self-hosted listening across phone and car displays.</p>
+            <p class="tier-summary">Everything you need for daily listening on your phone and in the car.</p>
             <ul class="tier-list">
               <li>Direct Jellyfin &amp; Navidrome / OpenSubsonic streaming (plus QuickConnect PIN code sign-in on Jellyfin)</li>
               <li>Native Android, iOS, Apple CarPlay, Android Auto, and standalone AAOS apps</li>
@@ -852,35 +854,35 @@
               <h3>OpenPlayer Pro</h3>
               <span class="tier-pill">14-Day Trial or Lifetime</span>
             </div>
-            <p class="tier-summary">Optional in-app upgrade for audiophile DSP and shared driving queues.</p>
+            <p class="tier-summary">Optional in-app upgrade for EQ, ReplayGain, and shared car queues.</p>
             <ul class="tier-list">
               <li>10-band equalizer with custom presets &amp; per-output profiles (Phone / Wired, Bluetooth, Car Audio)</li>
               <li>Party Jam QR guest queue control (Jellyfin servers)</li>
-              <li>Auto-Add to Queue for uninterrupted continuous mixes</li>
+              <li>Auto-Add to Queue to keep mixes going automatically</li>
               <li>ReplayGain volume leveling (Track &amp; Album with peak limiter) &amp; Smart Crossfade</li>
             </ul>
           </div>
         </div>
 
         <p class="tier-note">
-          Because OpenPlayer operates zero user accounts, Pro unlocks sync automatically within each store ecosystem—your Google Play account covers Android, Android Auto, and AAOS, while your Apple account covers iPhone, iPad, and CarPlay. Already own Pro and switching ecosystems? <a href="https://github.com/web-gears/openplayer-support" target="_blank" rel="noopener noreferrer">Contact Support<span class="sr-only"> (opens in a new tab)</span></a> for manual transfer help.
+          Because OpenPlayer has no user accounts, Pro purchases sync automatically through your app store. Your Google Play account covers Android, Android Auto, and AAOS, and your Apple account covers iPhone, iPad, and CarPlay. Switching platforms after buying Pro? <a href="https://github.com/web-gears/openplayer-support" target="_blank" rel="noopener noreferrer">Contact Support<span class="sr-only"> (opens in a new tab)</span></a> for a manual transfer.
         </p>
       </section>
 
       <section class="section-block" aria-labelledby="architecture-heading">
-        <h2 id="architecture-heading" class="section-heading">Server compatibility and privacy architecture</h2>
+        <h2 id="architecture-heading" class="section-heading">Servers and privacy</h2>
         <p class="section-intro">
-          Designed as a strict client-side player: no proxy servers, no accounts, and no telemetry.
+          A client-side player with no proxy servers, no accounts, and no telemetry.
         </p>
 
         <div class="specs-grid">
           <div class="spec-item">
             <h3>Jellyfin &amp; Navidrome</h3>
-            <p>Native direct streaming without vendor lock-in. Both servers support full library browsing, search, and offline caching; QuickConnect PIN sign-in and Party Jam are Jellyfin-specific.</p>
+            <p>Direct streaming with no vendor lock-in. Both servers support library browsing, search, and offline caching. QuickConnect PIN sign-in and Party Jam are Jellyfin-only.</p>
           </div>
           <div class="spec-item">
             <h3>Phone, Cast &amp; Car</h3>
-            <p>Native apps for Android (Google Cast) and iOS (AirPlay 2), plus Apple CarPlay, Android Auto, and standalone Android Automotive OS.</p>
+            <p>Native apps for Android (Google Cast) and iOS (AirPlay 2), plus Apple CarPlay, Android Auto, and standalone Android Automotive OS. A separate Jellyfin sync app for Garmin watches is also available on <a href="https://apps.garmin.com/apps/261eb561-66a9-448f-8ef0-9d3a5b22652a" target="_blank" rel="noopener noreferrer">Garmin Connect IQ<span class="sr-only"> (opens in a new tab)</span></a>.</p>
           </div>
           <div class="spec-item">
             <h3>Hardware-Backed Keys</h3>
@@ -888,14 +890,14 @@
           </div>
           <div class="spec-item">
             <h3>Zero Telemetry</h3>
-            <p>No analytics SDKs, crash trackers, or ad beacons. Every request goes directly from your device to the personal server address you configure.</p>
+            <p>No analytics SDKs, crash trackers, or ad beacons. Every request goes directly from your device to the server address you configure.</p>
           </div>
         </div>
       </section>
 
       <section class="closing-cta" aria-labelledby="closing-heading">
         <div>
-          <h2 id="closing-heading">Ready to stream your own library?</h2>
+          <h2 id="closing-heading">Get OpenPlayer</h2>
           <p>Android &bull; iOS &bull; Apple CarPlay &bull; Android Auto &bull; Android Automotive OS</p>
         </div>
         <div class="cta-group">
@@ -930,6 +932,7 @@
       <p>&copy; 2026 WebGears. All rights reserved.</p>
       <div class="footer-links">
         <a href="/privacy">Privacy Policy</a>
+        <a href="https://apps.garmin.com/apps/261eb561-66a9-448f-8ef0-9d3a5b22652a" target="_blank" rel="noopener noreferrer">Garmin Watch App <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
         <a href="https://github.com/web-gears/openplayer-support" target="_blank" rel="noopener noreferrer">Support &amp; Issue Tracker <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </footer>
